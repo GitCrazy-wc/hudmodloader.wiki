@@ -86,6 +86,8 @@ Example of menu system at work:
 
 ![image 1](/Images/MenuExample.jpg "Image 1")
 
+[[https://github.com/GitCrazy-wc/hudmodloader/blob/main/Images/MenuExample.jpg|alt=Example]]
+
 https://ibb.co/xtNfGKDw
 
 https://ibb.co/1Gj6Lqpq
