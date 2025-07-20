@@ -2,7 +2,7 @@
 
 **Note: This is not fully released yet.  I plan to have it included in [HUD Mod Loader](https://www.nexusmods.com/fallout76/mods/3144) after the July 22nd update.**
 
-The basic utilities that this mod provides are a mod messaging system, text entry, and a menu system.  Controller support is included for the text entry and menu navigation.
+The basic utilities that this mod provides are a mod messaging system, a menu system, and text entry.  Controller support is included for menu navigation and text entry.
 
 # End-User Installation
 
@@ -68,6 +68,18 @@ public function onReceiveMessage(sender:String, msg:String) : void
      }
 }
 ```
+
+To send a message, call the SendMessage method of the SharedHUDTools instance.  Parameters are the name of the mod that you are sending to and the text to send.  There is an optional third parameter that is a Boolean.  If you do not want the message to be queued, pass `false` as the third parameter.
+
+```
+this.hudTools.SendMessage("StatsMeter","Hello");
+```
+
+## Using Text Entry
+
+To perform text Entry, 
+
+Using Menu System
 
 
 2. Add Shared
