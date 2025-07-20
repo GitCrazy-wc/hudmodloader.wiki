@@ -120,7 +120,7 @@ this.hudTools.RegisterMenu(this.onBuildMenu,this.onSelectMenu);
 
 The parentItem parameter will have the name of your mod if the system is requesting the root menu.  It will be the identifier of the submenu that you have specified otherwise.
 
-Call AddMenuItem() as appropriate to add options to your menu structure.  There are four parameters.  First, an identifier that should be unique at the mod level (i.e. different mods using the same identifier will **not** cause problems).  Second, a Boolean indicating if the option is enabled.  Third, a Boolean indicating if item is a submenu.  Fourth, a timeout for how often this option can be used.  The default will make the option only usable once until the menu is refreshed (in other words, the mod will complete control when the option is usable again but the menu is only refreshed when the user has navigated the menu again).
+Call AddMenuItem() as appropriate to add options to your menu structure.  There are five parameters.  First, an identifier that should be unique at the mod level (i.e. different mods using the same identifier will **not** cause problems).  Second, the text to show in the menu.  Third, a Boolean indicating if the option is enabled.  Fourth, a Boolean indicating if item is a submenu.  Fifth, a timeout for how often this option can be used.  The default will make the option only usable once until the menu is refreshed (in other words, the mod will complete control when the option is usable again but the menu is only refreshed when the user has navigated the menu again).
 
 ```
 public function onBuildMenu(parentItem:String = null) : *
@@ -132,10 +132,12 @@ public function onBuildMenu(parentItem:String = null) : *
         {
             this.hudTools.AddMenuItem("A1","Test Entry");
             this.hudTools.AddMenuItem("A2","Test Disabled",false);
+            /* Define A3 as a submenu */
             this.hudTools.AddMenuItem("A3","Test Submenu",true,true);
         }
         else if(parentItem == "A3")
         {
+            /* Creating A3 submenu */
             this.hudTools.AddMenuItem("B1","Test Entry 2");
             this.hudTools.AddMenuItem("B2","Test Disabled 2",false);
             /* THIS IS AN ERROR, second level submenus are not currently allowed */
@@ -162,6 +164,7 @@ Example of second-level submenu not working:
 
 4. Handle Menu Selection
 
+Finally, code what to do when 
 
 https://ibb.co/xtNfGKDw
 
