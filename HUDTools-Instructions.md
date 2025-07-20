@@ -82,7 +82,7 @@ this.hudTools.SendMessage("StatsMeter","Hello");
 Example of menu system at work:
 
 ![Menu Example](https://ibb.co/1Gj6Lqpq)
-
+![](https://ibb.co/1Gj6Lqpq)
 
 https://ibb.co/xtNfGKDw
 
