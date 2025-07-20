@@ -54,6 +54,7 @@ The callback function has two parameters, one that indicates the name of the mod
 Example of callback function:
 
 ```
+/* Receiving a message from StatsMeter to StatsMeter_Pipboy */
 public function onReceiveMessage(sender:String, msg:String) : void
 {
     try
@@ -72,8 +73,20 @@ public function onReceiveMessage(sender:String, msg:String) : void
 To send a message, call the SendMessage method of the SharedHUDTools instance.  Parameters are the name of the mod that you are sending to and the text to send.  There is an optional third parameter that is a Boolean.  If you do not want the message to be queued, pass `false` as the third parameter.
 
 ```
+/* Sending a message from StatsMeter_Pipboy to StatsMeter */
 this.hudTools.SendMessage("StatsMeter","Hello");
 ```
+
+## Using Menu System
+
+Example of menu system at work:
+
+![Menu Example](https://ibb.co/1Gj6Lqpq)
+
+
+https://ibb.co/xtNfGKDw
+
+https://ibb.co/1Gj6Lqpq
 
 ## Using Text Entry
 
