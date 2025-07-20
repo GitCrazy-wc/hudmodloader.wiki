@@ -38,6 +38,7 @@ This step must be done regardless of what other functionality you intend to use.
 Example: 
 
 ```
+/* Creating the instance in my pipboy_datapage mod */
 this.hudTools = new SharedHUDTools("StatsMeter_Pipboy",HUDModes.PIPBOY);
 ```
 
@@ -54,14 +55,14 @@ The callback function has two parameters, one that indicates the name of the mod
 Example of callback function:
 
 ```
-/* Receiving a message from StatsMeter to StatsMeter_Pipboy */
+/* Receiving a message from StatsMeter (the HUD mod) to StatsMeter_Pipboy (pipboy_datapage) */
 public function onReceiveMessage(sender:String, msg:String) : void
 {
     try
     {
         if(sender == "StatsMeter")
         {
-            /* do something with msg */
+            /* do something with msg text */
         }
      }
      catch(e:Error)
@@ -81,12 +82,85 @@ this.hudTools.SendMessage("StatsMeter","Hello");
 
 Example of menu system at work:
 
-![Menu Example](https://ibb.co/1Gj6Lqpq)
-![](https://ibb.co/1Gj6Lqpq)
+[[https://github.com/GitCrazy-wc/hudmodloader/blob/main/Images/MenuExample.jpg|alt=Menu Example]]
 
-![image 1](/Images/MenuExample.jpg "Image 1")
+To use the menu system is a multi-step process.
 
-[[https://github.com/GitCrazy-wc/hudmodloader/blob/main/Images/MenuExample.jpg|alt=Example]]
+### Activating the menu system.
+
+The first two portions should be done in the part of your mod that will trigger the menu being shown.  This should typically be part of the interface where you can handle input.  For my example, this is done in the pipboy_database.swf file.
+
+1. First, define the starting location and direction ("up" or "down") of the menu.  The default direction is "up" as seen in the example picture above.  If the y-coordinate provided is negative, it will be positioned relative to the bottom edge of the screen.  In my code, I call the FormatMenu() just once after creating the instance.
+
+_Note: Colors cannot currently be changed but this will be addressed in a future update to HUDTools._
+
+```
+/* public function FormatMenu(x:Number, y:Number, direction:String = "") */
+this.hudTools.FormatMenu(50,-100);
+```
+
+2. At the appropriate time, call the ShowMenu() method.
+
+```
+/* This is called from onKeyUp event or ProcessUserEvent method. */
+this.hudTools.ShowMenu();
+```
+
+### Creating your mod's menu
+
+3. In the portion of the mod that will handle the menu navigation and input, you will need to register two callback functions.  One callback function tells the system what the menu for you mod should look like and the second is to handle when an option is selected.
+
+_Note: The menu system does not currently allow for submenus deeper than one level._
+
+```
+this.hudTools.RegisterMenu(this.onBuildMenu,this.onSelectMenu);
+```
+
+4. Handle menu construction.
+
+The parentItem parameter will have the name of your mod if the system is requesting the root menu.  It will be the identifier of the submenu that you have specified otherwise.
+
+Call AddMenuItem() as appropriate to add options to your menu structure.  There are four parameters.  First, an identifier that should be unique at the mod level (i.e. different mods using the same identifier will **not** cause problems).  Second, a Boolean indicating if the option is enabled.  Third, a Boolean indicating if item is a submenu.  Fourth, a timeout for how often this option can be used.  The default will make the option only usable once until the menu is refreshed (in other words, the mod will complete control when the option is usable again but the menu is only refreshed when the user has navigated the menu again).
+
+```
+/* public function AddMenuItem(id:String, text:String, isEnabled:Boolean = true, isMenu:Boolean = false, timeout:Number = -1) */
+```
+
+```
+public function onBuildMenu(parentItem:String = null) : *
+{
+    try
+    {
+        if(parentItem == "StatsMeter")
+        {
+            this.hudTools.AddMenuItem("A1","Test Entry");
+            this.hudTools.AddMenuItem("A2","Test Disabled",false);
+            this.hudTools.AddMenuItem("A3","Test Submenu",true,true);
+        }
+        else if(parentItem == "A3")
+        {
+            this.hudTools.AddMenuItem("B1","Test Entry 2");
+            this.hudTools.AddMenuItem("B2","Test Disabled 2",false);
+            /* THIS IS AN ERROR, second level submenus are not currently allowed */
+            this.hudTools.AddMenuItem("B3","Test Submenu 2",true,true);
+            this.hudTools.AddMenuItem("B4","Test Entry 4");
+            this.hudTools.AddMenuItem("B5","Test Entry 5");
+        }
+        else if(parentItem == "B3")
+        {
+            /* THIS IS AN ERROR, this submenu will never be activated */
+            this.hudTools.AddMenuItem("C1","Test Entry 6");
+            this.hudTools.AddMenuItem("C2","Test Entry 7");
+        }
+    }
+    catch(e:Error)
+    {
+    }
+}
+```
+
+[[https://github.com/GitCrazy-wc/hudmodloader/blob/main/Images/MenuError.jpg|alt=Menu Error]]
+
 
 https://ibb.co/xtNfGKDw
 
