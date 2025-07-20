@@ -49,7 +49,8 @@ The callback function has two parameters, one that indicates the name of the mod
 
 Example of callback function:
 
-`public function onReceiveMessage(sender:String, msg:String) : void
+```
+public function onReceiveMessage(sender:String, msg:String) : void
 {
     try
     {
@@ -61,7 +62,8 @@ Example of callback function:
      catch(e:Error)
      {
      }
-}`
+}
+```
 
 
 2. Add Shared
