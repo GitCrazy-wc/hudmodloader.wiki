@@ -116,19 +116,16 @@ _Note: The menu system does not currently allow for submenus deeper than one lev
 this.hudTools.RegisterMenu(this.onBuildMenu,this.onSelectMenu);
 ```
 
-4. Handle menu construction.
+4. Handle Menu Construction.
 
 The parentItem parameter will have the name of your mod if the system is requesting the root menu.  It will be the identifier of the submenu that you have specified otherwise.
 
 Call AddMenuItem() as appropriate to add options to your menu structure.  There are four parameters.  First, an identifier that should be unique at the mod level (i.e. different mods using the same identifier will **not** cause problems).  Second, a Boolean indicating if the option is enabled.  Third, a Boolean indicating if item is a submenu.  Fourth, a timeout for how often this option can be used.  The default will make the option only usable once until the menu is refreshed (in other words, the mod will complete control when the option is usable again but the menu is only refreshed when the user has navigated the menu again).
 
 ```
-/* public function AddMenuItem(id:String, text:String, isEnabled:Boolean = true, isMenu:Boolean = false, timeout:Number = -1) */
-```
-
-```
 public function onBuildMenu(parentItem:String = null) : *
 {
+    /* public function AddMenuItem(id:String, text:String, isEnabled:Boolean = true, isMenu:Boolean = false, timeout:Number = -1) */
     try
     {
         if(parentItem == "StatsMeter")
@@ -159,7 +156,11 @@ public function onBuildMenu(parentItem:String = null) : *
 }
 ```
 
+Example of second-level submenu not working:
+
 [[https://github.com/GitCrazy-wc/hudmodloader/blob/main/Images/MenuError.jpg|alt=Menu Error]]
+
+4. Handle Menu Selection
 
 
 https://ibb.co/xtNfGKDw
