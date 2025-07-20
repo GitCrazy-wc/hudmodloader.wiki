@@ -29,6 +29,41 @@ How to add these utilities to your mod.
 
 # Using the Tools
 
+Create a new instance of SharedHUDTools, providing the name of your mod (needs to be unique, if your mod has multiple parts each needs its own name), and optionally the HUDMode of your mod.  The HUDMode is for the queuing system to work correctly.  If you do not provide the HUDMode, it will default to assuming the mod is always available (i.e. a HUDMenu level mod).
+
+I suggest doing this in a onAddedToStageEvent function.
+
+This step must be done regardless of what other functionality you intend to use.
+
+Example: 
+
+`this.hudTools = new SharedHUDTools("StatsMeter_Pipboy",HUDModes.PIPBOY);`
+
+## Sending and Receiving Messages
+
+Register a callback function for receiving messages.  This can be done any time after creating the instance.
+
+`this.hudTools.Register(this.onReceiveMessage);`
+
+The callback function has two parameters, one that indicates the name of the mod that sent the messages, and one that gives the message text.
+
+Example of callback function:
+
+`public function onReceiveMessage(sender:String, msg:String) : void
+      {
+         try
+         {
+            if(sender == "StatsMeter")
+            {
+               /* do something with msg */
+            }
+         }
+         catch(e:Error)
+         {
+            this.displayError("StatsMeter.Pipboy.onReceiveMessage error: " + e.message);
+         }
+      }`
+
 
 
 2. Add Shared
