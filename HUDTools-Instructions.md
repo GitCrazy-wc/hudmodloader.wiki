@@ -45,25 +45,23 @@ Register a callback function for receiving messages.  This can be done any time 
 
 `this.hudTools.Register(this.onReceiveMessage);`
 
-The callback function has two parameters, one that indicates the name of the mod that sent the messages, and one that gives the message text.
+The callback function has two parameters, one that indicates the name of the mod that sent the messages, and one that gives the message text.  I do recommend putting any code within a callback in a try-catch block.
 
 Example of callback function:
 
 `public function onReceiveMessage(sender:String, msg:String) : void
-      {
-         try
-         {
-            if(sender == "StatsMeter")
-            {
-               /* do something with msg */
-            }
-         }
-         catch(e:Error)
-         {
-            this.displayError("StatsMeter.Pipboy.onReceiveMessage error: " + e.message);
-         }
-      }`
-
+{
+    try
+    {
+        if(sender == "StatsMeter")
+        {
+            /* do something with msg */
+        }
+     }
+     catch(e:Error)
+     {
+     }
+}`
 
 
 2. Add Shared
