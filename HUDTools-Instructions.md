@@ -37,13 +37,17 @@ This step must be done regardless of what other functionality you intend to use.
 
 Example: 
 
-```this.hudTools = new SharedHUDTools("StatsMeter_Pipboy",HUDModes.PIPBOY);```
+```
+this.hudTools = new SharedHUDTools("StatsMeter_Pipboy",HUDModes.PIPBOY);
+```
 
 ## Sending and Receiving Messages
 
 Register a callback function for receiving messages.  This can be done any time after creating the instance.
 
-```this.hudTools.Register(this.onReceiveMessage);```
+```
+this.hudTools.Register(this.onReceiveMessage);
+```
 
 The callback function has two parameters, one that indicates the name of the mod that sent the messages, and one that gives the message text.  I do recommend putting any code within a callback in a try-catch block.
 
