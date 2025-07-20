@@ -84,6 +84,8 @@ Example of menu system at work:
 ![Menu Example](https://ibb.co/1Gj6Lqpq)
 ![](https://ibb.co/1Gj6Lqpq)
 
+![image 1](/Images/MenuExample.jpg "Image 1")
+
 https://ibb.co/xtNfGKDw
 
 https://ibb.co/1Gj6Lqpq
