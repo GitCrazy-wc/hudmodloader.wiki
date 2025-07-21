@@ -240,7 +240,7 @@ public function onSearchReturn(text:String) : *
     if(text != null)
     {
         this.MapSearchEntry_tf.text = text;
-        this.Search.SearchText = MapSearch.NormalizeText(text);
+        this.SearchText = MapSearch.NormalizeText(text);
         this.UpdateSearch();
     }
     else
