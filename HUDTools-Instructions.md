@@ -78,7 +78,9 @@ public function onReceiveMessage(sender:String, msg:String) : void
 }
 ```
 
-To send a message, call the SendMessage method of the SharedHUDTools instance.  Parameters are the name of the mod that you are sending to and the text to send.  There is an optional third parameter that is a Boolean.  If you do not want the message to be queued, pass `false` as the third parameter.
+To send a message, call the SendMessage method of the SharedHUDTools instance.  Parameters are the name of the mod that you are sending to and the text to send.  The system will queue messages sent to a mod that it does not recognize or thinks is currently unloaded due to HUD mode changes.  The queued messages will be sent once the system receives the Register() command mentioned above.
+
+There is an optional third parameter on SendMessage that is a Boolean.  If you want the message to ignore the queue system, pass `false` as the third parameter.  The message will still attempt to send but will not be queued regardless of mod status.
 
 ```
 /* Sending a message from StatsMeter_Pipboy to StatsMeter */
