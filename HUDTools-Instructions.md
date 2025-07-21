@@ -108,7 +108,9 @@ this.hudTools.ShowMenu();
 
 ### Creating your mod's menu
 
-3. In the portion of the mod that will handle the menu navigation and input, you will need to register two callback functions.  One callback function tells the system what the menu for you mod should look like and the second is to handle when an option is selected.
+The next portions should be done in the part of your mod that will actually do something with the menu selections.
+
+3. In the part of the mod that will handle the menu navigation and input, you will need to register two callback functions.  One callback function tells the system what the menu for your mod should look like and the second is to handle when an option is selected.
 
 _Note: The menu system does not currently allow for submenus deeper than one level._
 
@@ -162,20 +164,31 @@ Example of second-level submenu not working:
 
 [[https://github.com/GitCrazy-wc/hudmodloader/blob/main/Images/MenuError.jpg|alt=Menu Error]]
 
-4. Handle Menu Selection
+5. Handle Menu Selection
 
-Finally, code what to do when 
+Finally, code what to do when an option is selected.  The passed parameter is the unique id of the menu option that was selected.
 
-https://ibb.co/xtNfGKDw
+```
+public function onSelectMenu(selectItem:String) : *
+{
+    if(selectItem == "A1")
+    {
+        /* perform action A1 */
+    }
+    else if(selectItem == "B4")
+    {
+        /* perform action B4 */
+    }
+}
+```
 
-https://ibb.co/1Gj6Lqpq
+Note: If you plan to start text edit (discussed below) from a menu options, then you need to close the menu first.  This can be done with a call:
+
+```
+this.hudTools.CloseMenu();
+```
 
 ## Using Text Entry
 
 To perform text Entry, 
-
-Using Menu System
-
-
-2. Add Shared
 
