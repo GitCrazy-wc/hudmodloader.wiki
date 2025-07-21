@@ -15,8 +15,8 @@ These are the instructions for providing to end-users of your mod.
 
 ## When Using [Text Chat](https://www.nexusmods.com/fallout76/mods/151)
 
-* Edit the file data/configuration/chatmod.ini
-* On the "hudModList=" line, add HUDTools.swf if it is not present, preferably at the beginning of the list.
+1. Edit the file data/configuration/chatmod.ini
+1. On the "hudModList=" line, add HUDTools.swf if it is not present, preferably at the beginning of the list.
 
 ## When Not Using Text Chat
 
