@@ -18,7 +18,7 @@ Requires [HUD Mod Loader](https://www.nexusmods.com/fallout76/mods/3144) even if
 ## When Using [Text Chat](https://www.nexusmods.com/fallout76/mods/151)
 
 1. Edit the file data/configuration/chatmod.ini
-1. Change the "hudModList=" line to "hudModList=hudmodloader"
+1. Change the "hudModList=" line to "hudModList=hudmodloader" with no other mods listed.
 
 # Modder Installation
 
