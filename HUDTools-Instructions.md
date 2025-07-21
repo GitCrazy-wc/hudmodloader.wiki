@@ -13,24 +13,20 @@ Note that not every part of the Fallout 76 interface is compatible with this mod
 
 These are the instructions for providing to end-users of your mod.
 
+Requires [HUD Mod Loader](https://www.nexusmods.com/fallout76/mods/3144) 
+
 ## When Using [Text Chat](https://www.nexusmods.com/fallout76/mods/151)
 
 1. Edit the file data/configuration/chatmod.ini
-1. On the "hudModList=" line, add HUDTools.swf if it is not present, preferably at the beginning of the list.
-
-## When Not Using Text Chat
-
-Requires [HUD Mod Loader](https://www.nexusmods.com/fallout76/mods/3144) 
+1. Change the "hudModList=" line to "hudModList=hudmodloader"
 
 # Modder Installation
 
 How to add these utilities to your mod.
 
-1. Add HUDTools.swf to you mod's .ba2 pack.  This isn't necessary when using HUD Mod Loader, but will make it easier for end-users who are using Text Chat.
+1. Make sure your .swf has the Shared/GlobalFunc, Shared/HUDModes, com.adobe.serialization.json.\*, and Shared.AS3.\* classes (specifically anything needed for BSUIDataManager and UIDataFromClient).  Most of the original Bethesda .swf files have these classes.
 
-2. Make sure your .swf has the Shared/GlobalFunc, Shared/HUDModes, com.adobe.serialization.json.\*, and Shared.AS3.\* classes (specifically anything needed for BSUIDataManager and UIDataFromClient).  Most of the original Bethesda .swf files have these classes.
-
-3. Add the [SharedHUDTools](https://github.com/GitCrazy-wc/hudmodloader/wiki/SharedHUDTools) class to your mod.
+2. Add the [SharedHUDTools](https://github.com/GitCrazy-wc/hudmodloader/wiki/SharedHUDTools) class to your mod.
 
 # Using the Tools
 
