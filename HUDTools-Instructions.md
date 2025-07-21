@@ -2,7 +2,7 @@
 
 **Note: This is not fully released yet.  I plan to have it included in [HUD Mod Loader](https://www.nexusmods.com/fallout76/mods/3144) after the July 22nd update.**
 
-Written by: dtim
+Written by: dtim   
 Last updated: 7/20/2025
 
 The basic utilities that this mod provides are a mod messaging system, a menu system, and text entry.  Controller support is included for menu navigation and text entry.
