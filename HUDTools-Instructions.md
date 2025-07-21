@@ -287,7 +287,22 @@ Also, if an error occurs during menu navigation or text entry, the system will s
 
 ## Compatibility
 
-| Column 1      | Column 2      |
-| ------------- | ------------- |
-| Cell 1, Row 1 | Cell 2, Row 1 |
-| Cell 1, Row 2 | Cell 1, Row 2 |
+| SWF File         | Allows Sending   | Allows Receiving |
+| ---------------- | ---------------- | ---------------- |
+| fishingmenu      | Unknown          | Unknown          |
+| hudmenu          | Yes              | Yes              |
+| keypadmenu       | Unknown          | Unknown          |
+| lockpickingmenu  | No               | Unknown          |
+| looksmenu        | Yes              | Yes (assumed)    |
+| mapmenu          | Yes              | Yes              |
+| newseasonsmenu   | Unknown          | Unknown          |
+| perksmenu        | Unknown          | Unknown          |
+| pipboymenu       | Yes              | Yes              |
+| pipboy_datapage  | Yes              | Yes              |
+| pipboy_invpage   | Yes (assumed)    | Yes (assumed)    |
+| pipboy_radiopage | Yes (assumed)    | Yes (assumed)    |
+| pipboy_statspage | Yes (assumed)    | Yes (assumed)    |
+| radialmenu       | Yes              | Yes              |
+| vatsmenu         | No               | Yes              |      
+| terminalmenu     | No               | Unknown          |
+| workshop         | Yes              | Yes              |
