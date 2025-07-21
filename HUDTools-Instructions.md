@@ -278,6 +278,7 @@ public function onSearchReturn(text:String) : *
 ```
 if(this.hudTools.isActive)
 {
+    /* May need to return true or false depending on method. */
     return;
 }
 ```
