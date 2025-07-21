@@ -13,7 +13,7 @@ Note that not every part of the Fallout 76 interface is compatible with this mod
 
 These are the instructions for providing to end-users of your mod.
 
-Requires [HUD Mod Loader](https://www.nexusmods.com/fallout76/mods/3144) 
+Requires [HUD Mod Loader](https://www.nexusmods.com/fallout76/mods/3144) even if using Text Chat.
 
 ## When Using [Text Chat](https://www.nexusmods.com/fallout76/mods/151)
 
