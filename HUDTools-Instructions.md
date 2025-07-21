@@ -7,6 +7,8 @@ Last updated: 7/20/2025
 
 The basic utilities that this mod provides are a mod messaging system, a menu system, and text entry.  Controller support is included for menu navigation and text entry.
 
+Note that not every part of the Fallout 76 interface is compatible with this mod.  Some .swf files (such as terminalmenu.swf) do not seem to be able to perform the message sending that is needed.  See compatibility section for more.
+
 # End-User Installation
 
 These are the instructions for providing to end-users of your mod.
@@ -282,3 +284,10 @@ if(this.hudTools.isActive)
 Many of the methods in SharedHUDTools will return a Boolean indicating a success or failure.
 
 Also, if an error occurs during menu navigation or text entry, the system will stop input and the isActive field will be set to false.
+
+## Compatibility
+
+| Column 1      | Column 2      |
+| ------------- | ------------- |
+| Cell 1, Row 1 | Cell 2, Row 1 |
+| Cell 1, Row 2 | Cell 1, Row 2 |
