@@ -229,6 +229,10 @@ this.hudTools.FormatTextEdit(MapSearchEntry_tf.x,MapSearchEntry_tf.y,MapSearchEn
 this.hudTools.FormatOnScreenKeyboard(MapSearchEntry_tf.x,MapSearchEntry_tf.y - 200);
 ```
 
+Screenshot highlighting actual input area:
+
+[[https://github.com/GitCrazy-wc/hudmodloader/blob/main/Images/SearchHighlight.jpg|alt=Text Input Area]]
+
 There is also the option of setting the language of the on-screen keyboard.  Currently, the only options are "en" for English (Latin) and "ru" for Russian (Cyrillic).  If using the input for any searching, I recommend using some normalization to deal with accent marks/diacritics and such.
 
 ```
