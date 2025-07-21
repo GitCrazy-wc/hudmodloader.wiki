@@ -227,6 +227,7 @@ The onscreen keyboard is currently 300 x 180.
 /* public function FormatTextEdit(x:Number, y:Number, width:Number, height:Number, font:String = "", size:Number = -1, hexColor:String = "", bgHexColor:String = "", bgAlpha:Number = -1) : Boolean */
 /* NOTE: MapSearchEntry_tf is the TextField in my code that mirrors the input area */
 this.hudTools.FormatTextEdit(MapSearchEntry_tf.x,MapSearchEntry_tf.y,MapSearchEntry_tf.width,MapSearchEntry_tf.height,"$MAIN_Font_Light",20,"ffffff","3d3d3d",0.75);
+
 /* public function FormatOnScreenKeyboard(x:Number, y:Number, hexColor:String = "", bgHexColor:String = "", bgAlpha:Number = -1, selectHexColor:String = "", selectBGHexColor:String = "") : Boolean */
 this.hudTools.FormatOnScreenKeyboard(MapSearchEntry_tf.x,MapSearchEntry_tf.y - 200);
 ```
