@@ -199,11 +199,12 @@ Note: If you plan to start text edit (discussed below) from a menu options, then
 this.hudTools.CloseMenu();
 ```
 
-6. Finally, make sure no input will be processed in the onKeyUp or ProcessUserEvent methods.  You can check if the system is currently performing text input or menu input by checking the isActive Boolean.  Other parts of the interface may require checks in other methods.  Pipboy pages, for example, have a CanSwitchTabs and CanSwitchFromCurrentPage methods that should be overridden.
+6. Finally, make sure no input will be processed in the onKeyUp or ProcessUserEvent methods.  You can check if the system is currently performing text input or menu input by checking the isActive Boolean.  Different parts of the interface may require checks in other methods.  Pipboy pages, for example, have a CanSwitchTabs and CanSwitchFromCurrentPage methods that should be overridden.
 
 ```
 if(this.hudTools.isActive)
 {
+    /* May need to return true or false depending on method. */
     return;
 }
 ```
@@ -273,7 +274,7 @@ public function onSearchReturn(text:String) : *
 }
 ```
 
-4. Finally, make sure no input will be processed in the onKeyUp or ProcessUserEvent methods.  You can check if the system is currently performing text input or menu input by checking the isActive Boolean.
+4. Finally, make sure no input will be processed in the onKeyUp or ProcessUserEvent methods.  You can check if the system is currently performing text input or menu input by checking the isActive Boolean.  Different parts of the interface may require checks in other methods.  Pipboy pages, for example, have a CanSwitchTabs and CanSwitchFromCurrentPage methods that should be overridden.
 
 ```
 if(this.hudTools.isActive)
