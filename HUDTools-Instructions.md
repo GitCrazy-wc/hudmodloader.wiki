@@ -2,6 +2,9 @@
 
 **Note: This is not fully released yet.  I plan to have it included in [HUD Mod Loader](https://www.nexusmods.com/fallout76/mods/3144) after the July 22nd update.**
 
+Written by: dtim
+Last updated: 7/20/2025
+
 The basic utilities that this mod provides are a mod messaging system, a menu system, and text entry.  Controller support is included for menu navigation and text entry.
 
 # End-User Installation
@@ -32,6 +35,8 @@ How to add these utilities to your mod.
 Create a new instance of SharedHUDTools, providing the name of your mod (needs to be unique, if your mod has multiple parts each needs its own name), and optionally the HUDMode of your mod.  The HUDMode is for the queuing system to work correctly.  If you do not provide the HUDMode, it will default to assuming the mod is always available (i.e. a HUDMenu level mod).
 
 I suggest doing this in a onAddedToStageEvent function.
+
+Most of the examples below are from a new version of [Simple Stats Meter](https://www.nexusmods.com/fallout76/mods/2082) that is being worked on.
 
 This step must be done regardless of what other functionality you intend to use.
 
@@ -190,5 +195,57 @@ this.hudTools.CloseMenu();
 
 ## Using Text Entry
 
-To perform text Entry, 
+Example of text entry at work:
 
+[[https://github.com/GitCrazy-wc/hudmodloader/blob/main/Images/SearchExample.jpg|alt=Text Example]]
+[[https://github.com/GitCrazy-wc/hudmodloader/blob/main/Images/SearchOSK.jpg|alt=On Screen Keyboard]]
+
+To perform text Entry, there are two primary steps, specifying the format of the entry area and calling the text input method.
+
+The examples below are from a new version of [Map Search](https://www.nexusmods.com/fallout76/mods/2136) that is being worked on.
+
+1. To specify the format of the text input, you need to tell the system the format of the input area itself and also the position of the on-screen keyboard for controller users.  The input area will only be visible during input.  If you want what was typed in to be visible after then you will need to create your own TextField in the same place and toggle the visibility when appropriate.  
+
+Currently, you cannot specify a border for the text input area.  If you want a border, you will need to draw it yourself.  Note that the HUDMenu level where the input area is being drawn is **above** many other interfaces (such as MapMenu, Pipboy pages, etc).  The default colors are the same as what is seen in the example screenshots.
+
+The onscreen keyboard is currently 300 x 180.
+
+```
+/* public function FormatTextEdit(x:Number, y:Number, width:Number, height:Number, font:String = "", size:Number = -1, hexColor:String = "", bgHexColor:String = "", bgAlpha:Number = -1) */
+/* NOTE: MapSearchEntry_tf is the TextField in my code that mirrors the input area */
+this.hudTools.FormatTextEdit(MapSearchEntry_tf.x,MapSearchEntry_tf.y,MapSearchEntry_tf.width,MapSearchEntry_tf.height,"$MAIN_Font_Light",20,"ffffff","3d3d3d",0.75);
+/* public function FormatOnScreenKeyboard(x:Number, y:Number, hexColor:String = "", bgHexColor:String = "", bgAlpha:Number = -1, selectHexColor:String = "", selectBGHexColor:String = "") */
+this.hudTools.FormatOnScreenKeyboard(MapSearchEntry_tf.x,MapSearchEntry_tf.y - 200);
+```
+
+There is also the option of setting the language of the on-screen keyboard.  Currently, the only options are "en" for English (Latin) and "ru" for Russian (Cyrillic).  If using the input for any searching, I recommend using some normalization to deal with accent marks/diacritics and such.
+
+```
+this.hudTools.SetLanguageOnScreenKeyboard("ru");
+```
+
+[[https://github.com/GitCrazy-wc/hudmodloader/blob/main/Images/SearchRussian.jpg|alt=Russian Keyboard]]
+
+2. To perform the actual input, you will need to call the TextEdit method, passing a callback function along with an optional starting text.  The entry does not have its own memory, you will need to handle this if you want to continue editing previously entered text.
+
+```
+this.hudTools.TextEdit(this.onSearchReturn,"not nothing");
+```
+
+3. Finally, create the callback for the text entry.  The passed parameter gives the text that was entered.  This parameter will be null if the user canceled the input (tab/escape/button B).
+
+```
+public function onSearchReturn(text:String) : *
+{
+    if(text != null)
+    {
+        this.MapSearchEntry_tf.text = text;
+        this.Search.SearchText = MapSearch.NormalizeText(text);
+        this.UpdateSearch();
+    }
+    else
+    {
+        this.EndSearch();
+    }
+}
+```
