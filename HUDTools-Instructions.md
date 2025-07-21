@@ -30,7 +30,7 @@ How to add these utilities to your mod.
 
 2. Make sure your .swf has the Shared/GlobalFunc, Shared/HUDModes, com.adobe.serialization.json.*, and Shared.AS3.* classes (specifically anything needed for BSUIDataManager and UIDataFromClient).  Most of the original Bethesda .swf files have these classes.
 
-3. Add the SharedHUDTools class to your mod.
+3. Add the [SharedHUDTools](https://github.com/GitCrazy-wc/hudmodloader/wiki/SharedHUDTools) class to your mod.
 
 # Using the Tools
 
