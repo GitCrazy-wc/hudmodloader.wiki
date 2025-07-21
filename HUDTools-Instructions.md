@@ -96,7 +96,7 @@ To use the menu system is a multi-step process.
 
 ### Activating the menu system.
 
-The first two portions should be done in the part of your mod that will trigger the menu being shown.  This should typically be part of the interface where you can handle input.  For my example, this is done in the pipboy_database.swf file.
+The first two portions should be done in the part of your mod that will trigger the menu being shown.  This should typically be part of the interface where you can handle input.  For my example, this is done in the pipboy_datapage.swf file.
 
 1. First, define the starting location and direction ("up" or "down") of the menu.  The default direction is "up" as seen in the example picture above.  If the y-coordinate provided is negative, it will be positioned relative to the bottom edge of the screen.  In my code, I call the FormatMenu() just once after creating the instance.
 
