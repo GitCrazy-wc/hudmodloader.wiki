@@ -251,7 +251,9 @@ public function onSearchReturn(text:String) : *
 {
     if(text != null)
     {
+        /* NOTE: MapSearchEntry_tf is the TextField in my code that mirrors the input area */
         this.MapSearchEntry_tf.text = text;
+        this.MapSearchEntry_tf.visible = true;
         this.SearchText = MapSearch.NormalizeText(text);
         this.UpdateSearch();
     }
