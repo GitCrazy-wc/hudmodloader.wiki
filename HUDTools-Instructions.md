@@ -80,6 +80,7 @@ To send a message, call the SendMessage method of the SharedHUDTools instance.  
 
 ```
 /* Sending a message from StatsMeter_Pipboy to StatsMeter */
+/* public function SendMessage(rec:String, msg:String, queue:Boolean = true) : Boolean */
 this.hudTools.SendMessage("StatsMeter","Hello");
 ```
 
@@ -97,10 +98,10 @@ The first two portions should be done in the part of your mod that will trigger 
 
 1. First, define the starting location and direction ("up" or "down") of the menu.  The default direction is "up" as seen in the example picture above.  If the y-coordinate provided is negative, it will be positioned relative to the bottom edge of the screen.  In my code, I call the FormatMenu() just once after creating the instance.
 
-_Note: Colors cannot currently be changed but this will be addressed in a future update to HUDTools._
+_Note: Colors cannot currently be changed but this will be addressed in a future update to HUDTools.
 
 ```
-/* public function FormatMenu(x:Number, y:Number, direction:String = "") */
+/* public function FormatMenu(x:Number, y:Number, direction:String = "") : Boolean */
 this.hudTools.FormatMenu(50,-100);
 ```
 
@@ -108,6 +109,7 @@ this.hudTools.FormatMenu(50,-100);
 
 ```
 /* This is called from onKeyUp event or ProcessUserEvent method. */
+/* public function ShowMenu() : Boolean */
 this.hudTools.ShowMenu();
 ```
 
@@ -171,7 +173,7 @@ Example of second-level submenu not working:
 
 5. Handle Menu Selection
 
-Finally, code what to do when an option is selected.  The passed parameter is the unique id of the menu option that was selected.
+Next, code what to do when an option is selected.  The passed parameter is the unique id of the menu option that was selected.
 
 ```
 public function onSelectMenu(selectItem:String) : *
@@ -193,6 +195,15 @@ Note: If you plan to start text edit (discussed below) from a menu options, then
 this.hudTools.CloseMenu();
 ```
 
+6. Finally, make sure no input will be processed in the onKeyUp or ProcessUserEvent methods.  You can check if the system is currently performing text input or menu input by checking the isActive Boolean.
+
+```
+if(this.hudTools.isActive)
+{
+    return;
+}
+```
+
 ## Using Text Entry
 
 Example of text entry at work:
@@ -211,10 +222,10 @@ Currently, you cannot specify a border for the text input area.  If you want a b
 The onscreen keyboard is currently 300 x 180.
 
 ```
-/* public function FormatTextEdit(x:Number, y:Number, width:Number, height:Number, font:String = "", size:Number = -1, hexColor:String = "", bgHexColor:String = "", bgAlpha:Number = -1) */
+/* public function FormatTextEdit(x:Number, y:Number, width:Number, height:Number, font:String = "", size:Number = -1, hexColor:String = "", bgHexColor:String = "", bgAlpha:Number = -1) : Boolean */
 /* NOTE: MapSearchEntry_tf is the TextField in my code that mirrors the input area */
 this.hudTools.FormatTextEdit(MapSearchEntry_tf.x,MapSearchEntry_tf.y,MapSearchEntry_tf.width,MapSearchEntry_tf.height,"$MAIN_Font_Light",20,"ffffff","3d3d3d",0.75);
-/* public function FormatOnScreenKeyboard(x:Number, y:Number, hexColor:String = "", bgHexColor:String = "", bgAlpha:Number = -1, selectHexColor:String = "", selectBGHexColor:String = "") */
+/* public function FormatOnScreenKeyboard(x:Number, y:Number, hexColor:String = "", bgHexColor:String = "", bgAlpha:Number = -1, selectHexColor:String = "", selectBGHexColor:String = "") : Boolean */
 this.hudTools.FormatOnScreenKeyboard(MapSearchEntry_tf.x,MapSearchEntry_tf.y - 200);
 ```
 
@@ -229,10 +240,11 @@ this.hudTools.SetLanguageOnScreenKeyboard("ru");
 2. To perform the actual input, you will need to call the TextEdit method, passing a callback function along with an optional starting text.  The entry does not have its own memory, you will need to handle this if you want to continue editing previously entered text.
 
 ```
+/* public function TextEdit(func:Function, startText:String = "") : Boolean */
 this.hudTools.TextEdit(this.onSearchReturn,"not nothing");
 ```
 
-3. Finally, create the callback for the text entry.  The passed parameter gives the text that was entered.  This parameter will be null if the user canceled the input (tab/escape/button B).
+3. Next, create the callback for the text entry.  The passed parameter gives the text that was entered.  This parameter will be null if the user canceled the input (tab/escape/button B) or if an error occurs.
 
 ```
 public function onSearchReturn(text:String) : *
@@ -249,3 +261,18 @@ public function onSearchReturn(text:String) : *
     }
 }
 ```
+
+4. Finally, make sure no input will be processed in the onKeyUp or ProcessUserEvent methods.  You can check if the system is currently performing text input or menu input by checking the isActive Boolean.
+
+```
+if(this.hudTools.isActive)
+{
+    return;
+}
+```
+
+## Error Handling
+
+Many of the methods in SharedHUDTools will return a Boolean indicating a success or failure.
+
+Also, if an error occurs during menu navigation or text entry, the system will stop input and the isActive field will be set to false.
